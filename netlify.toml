@@ -1,9 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
+
+[context.deploy-preview]
+  # CLI-generated previews can start without installed dependencies.
+  command = "(test -x node_modules/.bin/vite || npm ci --include=dev) && npm run build"
 
 [[redirects]]
   from = "/*"
